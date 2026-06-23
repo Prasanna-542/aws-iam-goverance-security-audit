@@ -1,0 +1,216 @@
+This project demonstrates the implementation of AWS Identity and Access Management (IAM) governance and security auditing practices using Role-Based Access Control (RBAC), Least-Privilege Access, Multi-Factor Authentication (MFA), CloudTrail logging, IAM Access Analyzer, and user access reviews.
+
+The objective was to improve security, ensure compliance, and establish a structured user onboarding and offboarding process.
+
+Architecture
+Identity Sources
+      │
+      ▼
+IAM Users / Groups / Roles
+      │
+      ├── Least Privilege Policies
+      ├── Permission Boundaries
+      ├── MFA
+      │
+      ▼
+AWS Resources
+(EC2, S3, CloudWatch)
+      │
+      ▼
+CloudTrail Logging
+      │
+      ▼
+S3 Storage
+      │
+      ▼
+IAM Access Analyzer
+      │
+      ▼
+Access Reviews & Compliance Reports
+
+
+AWS Services Used:
+
+AWS IAM
+IAM Access Analyzer
+AWS CloudTrail
+Amazon S3
+Multi-Factor Authentication (MFA)
+Project Objectives
+Implement Role-Based Access Control (RBAC)
+Enforce Least-Privilege Access
+Enable MFA for privileged users
+Monitor IAM activity using CloudTrail
+Identify excessive permissions using Access Analyzer
+Establish user onboarding and offboarding procedures
+Generate compliance-ready access reviews
+
+
+Implementation Steps
+Step 1: Create IAM Groups
+
+Created the following groups:
+
+Developers
+ReadOnly
+Admins
+Support
+
+Purpose:
+
+Centralized permission management
+Easier onboarding and offboarding
+Step 2: Assign Policies to Groups
+
+Examples:
+
+ReadOnly Group
+ReadOnlyAccess
+Developers Group
+AmazonEC2ReadOnlyAccess
+AmazonS3ReadOnlyAccess
+CloudWatchReadOnlyAccess
+Admin Group
+AdministratorAccess
+
+
+Step 3: Create IAM Users
+Created sample users:
+
+dev-user
+readonly-user
+admin-user
+
+Assigned users to groups instead of attaching policies directly.
+
+Step 4: Enable Multi-Factor Authentication (MFA)
+
+Configured MFA using an authenticator application.
+
+Benefits:
+
+Additional security layer
+Protection against credential theft
+Compliance best practice
+Step 5: Create Custom Least-Privilege Policy
+
+Created a custom policy:
+
+S3-ReadOnly-Custom
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetObject"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+
+Purpose:
+
+Grant only required permissions
+Reduce attack surface
+Step 6: Create IAM Role for EC2
+
+Created role:
+
+EC2-S3-ReadOnly-Role
+
+Attached:
+
+AmazonS3ReadOnlyAccess
+
+Purpose:
+
+Avoid long-lived access keys
+Use temporary credentials
+Step 7: Enable CloudTrail
+
+Created trail:
+
+iam-audit-trail
+
+Configuration:
+
+Multi-region trail
+Management events enabled
+Logs stored in S3
+
+Purpose:
+
+Record all IAM activity
+Audit user actions
+Step 8: Configure IAM Access Analyzer
+
+Created:
+
+Account Analyzer
+
+Purpose:
+
+Detect public access
+Identify overly permissive policies
+Improve security posture
+
+
+Step 9: Generate Credential Report
+
+Reviewed:
+
+MFA status
+Access key usage
+Password last used
+Inactive users
+
+Purpose:
+
+Identify security risks
+Support periodic audits
+Step 10: Perform Access Review
+
+Example review:
+
+User	Group	MFA	Status
+dev-user	Developers	Enabled	Active
+readonly-user	ReadOnly	Enabled	Active
+old-user	Support	Disabled	Remove
+
+Purpose:
+
+Validate user access
+Remove stale permissions
+Step 11: User Offboarding Process
+
+Performed offboarding activities:
+
+Disabled console access
+Deactivated access keys
+Removed MFA device
+Removed user from groups
+Revoked active sessions
+Deleted user account
+
+Purpose:
+
+Prevent unauthorized access
+Maintain audit compliance
+Security Controls Implemented
+
+✅ Role-Based Access Control (RBAC)
+
+✅ Least-Privilege Access
+
+✅ Multi-Factor Authentication (MFA)
+
+✅ CloudTrail Audit Logging
+
+✅ IAM Access Analyzer
+
+✅ Credential Auditing
+
+✅ User Offboarding Process
